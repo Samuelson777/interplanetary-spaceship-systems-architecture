@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multidisciplinary Systems Architecture of an Interplanetary Spaceship | SAMUELSON G</title>
+  <!-- Chosen Palette: Warm Alabaster & Cosmic Slate -->
+  <!-- Application Structure Plan: Designed as a six-hub interactive research portal rather than a linear static manuscript so engineers, researchers, and reviewers can explore cross-domain physics non-linearly. Hub 1 (Executive Overview & Synergies) establishes the thesis and lets users inspect the three second-order physical feedback loops connecting propulsion, cryogenics, shielding, navigation, and life support. Hubs 2 through 5 correspond to the core engineering domains (Astrodynamics & Aeroassist, DFD Propulsion & ZBO Cryogenics, Quantum CAI Navigation & MDS Autonomy, and Magneto-Passive Radiation Shielding & Hull Materials), pairing contextual narrative and governing mathematical derivations with interactive parametric simulators and Chart.js visualizations. Hub 6 consolidates the 730-day HELIOS ECLSS chemical mass-balance model alongside the complete academic metadata, keywords, CRediT declarations, and searchable 14-domain reference compendium. -->
+  <!-- Visualization & Content Choices: 1) Orbital Element Maneuver Efficiency (Chart.js Line Chart) -> Goal: Compare & Change -> Interactive sliders for eccentricity (e) and argument of periapsis (omega) dynamically recalculate analytical efficiency curves and spiral Delta-V from Table 1 & Section 1.1. 2) ZBO Cryogenic Resilience (Chart.js Bar/Line Hybrid) -> Goal: Compare -> Contrasts Lunar Ascent Propellant Margin (LAPM) across MLI degradation factors (1x to 8x) for passive MLI vs. active-passive 023-MCB under nominal and 6/7-cooler fault states. 3) Cold Atom Interferometer Fringe & Drift Explorer (Chart.js Line Chart) -> Goal: Inform & Change -> Toggle between sinusoidal Mach-Zehnder transition probability P(DeltaPhi) and 30-day inertial position drift, controlled by interrogation time T and contrast C sliders. 4) GCR Dose Attenuation & Hybrid Shielding Mass Savings (Chart.js Grouped Bar Chart) -> Goal: Compare -> Displays PHITS/OLTARIS absorbed dose reductions across proton, alpha, and carbon HZE spectra plus >=27.8% composite mass savings paired with a clickable 3-stage spallation-to-Lorentz pipeline. 5) 730-Day HELIOS ECLSS Waste & Oxygen Recovery (Chart.js Bar Chart) -> Goal: Compare & Simulate -> Dynamically scales 730-day waste mass (552.61 kg CH4, 789.69 kg CO, 378.48 kg C(s)) by crew count and mission duration. All graphics use HTML5 Canvas (Chart.js) and structured Tailwind CSS/Unicode elements. -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 300px;
+      max-height: 380px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 340px;
+      }
+    }
+    .math-block {
+      font-family: "Cambria Math", "Times New Roman", Times, serif;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.2rem;
+      font-size: 0.92em;
+    }
+    .frac > span:first-child {
+      border-bottom: 1px solid currentColor;
+      padding: 0 0.25rem;
+      line-height: 1.15;
+    }
+    .frac > span:last-child {
+      padding: 0 0.25rem;
+      line-height: 1.15;
+    }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased selection:bg-slate-800 selection:text-amber-200 overflow-x-hidden">
+
+  <header class="bg-white border-b border-stone-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-2">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold tracking-wider uppercase text-slate-700">
+            <span class="px-2 py-0.5 rounded bg-slate-800 text-amber-300">Peer-Reviewed Systems Architecture</span>
+            <span>Author: <strong class="text-stone-950 underline decoration-amber-600 decoration-2">SAMUELSON G</strong></span>
+            <span class="hidden sm:inline text-stone-400">•</span>
+            <span class="hidden sm:inline text-teal-800">Multidisciplinary Aerospace Synthesis</span>
+          </div>
+          <h1 class="text-base sm:text-lg lg:text-xl font-bold text-stone-900 leading-snug mt-1">
+            Multidisciplinary Systems Architecture of an Interplanetary Spaceship
+          </h1>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <button id="btnOpenCite" type="button" class="px-3 py-1.5 rounded-lg border border-stone-300 bg-stone-100 hover:bg-stone-200 font-medium text-stone-800 transition">
+            📋 Cite &amp; Metadata
+          </button>
+          <a href="#hub-declarations" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 font-medium text-white transition">
+            ⚖ Declarations &amp; Refs
+          </a>
+        </div>
+      </div>
+
+      <nav aria-label="Research Hubs" class="flex overflow-x-auto gap-1 pb-2 pt-1 text-xs sm:text-sm font-medium border-t border-stone-100">
+        <a href="#hub-overview" class="nav-pill shrink-0 px-3 py-1.5 rounded-md bg-slate-800 text-white transition">1. Overview &amp; Synergies</a>
+        <a href="#hub-astro" class="nav-pill shrink-0 px-3 py-1.5 rounded-md text-stone-700 hover:bg-stone-200/70 transition">2. Astrodynamics &amp; Aeroassist</a>
+        <a href="#hub-propulsion" class="nav-pill shrink-0 px-3 py-1.5 rounded-md text-stone-700 hover:bg-stone-200/70 transition">3. DFD Propulsion &amp; ZBO Cryo</a>
+        <a href="#hub-quantum" class="nav-pill shrink-0 px-3 py-1.5 rounded-md text-stone-700 hover:bg-stone-200/70 transition">4. Quantum CAI &amp; Autonomy</a>
+        <a href="#hub-radiation" class="nav-pill shrink-0 px-3 py-1.5 rounded-md text-stone-700 hover:bg-stone-200/70 transition">5. Radiation &amp; Hull Materials</a>
+        <a href="#hub-eclss" class="nav-pill shrink-0 px-3 py-1.5 rounded-md text-stone-700 hover:bg-stone-200/70 transition">6. Closed-Loop ECLSS</a>
+        <a href="#hub-declarations" class="nav-pill shrink-0 px-3 py-1.5 rounded-md text-stone-700 hover:bg-stone-200/70 transition">7. Keywords, Declarations &amp; Refs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+    <section id="hub-overview" class="scroll-mt-28 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+          <div class="space-y-4 max-w-4xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold">
+              <span>🛰</span>
+              <span>Unified Deep-Space Vessel Blueprint • Principal Investigator: SAMUELSON G</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight leading-tight">
+              Coupled Astrodynamics, Direct Fusion Propulsion, Quantum Inertial Navigation, Hybrid Magneto-Passive Shielding, and Closed-Loop Astrobiological Life Support
+            </h2>
+            <p class="text-sm sm:text-base text-stone-700 leading-relaxed">
+              This interactive research portal synthesizes the full systems architecture of an autonomous, crewed interplanetary spaceship. Conventional spacecraft studies treat propulsion, cryogenics, navigation, radiation protection, and life support as weakly interacting modules—an approach that breaks down under the mass-fraction, galactic cosmic ray (GCR) dose, and consumable-closure constraints of multi-year transit. Use the interactive tabs, simulators, and cross-domain coupling matrix below to explore how tightly integrating these five physical domains creates a self-sustaining deep-space vessel.
+            </p>
+          </div>
+
+          <div class="bg-stone-100 rounded-xl border border-stone-200 p-4 lg:w-80 shrink-0 space-y-2.5 text-xs">
+            <div class="font-bold uppercase tracking-wider text-slate-800 border-b border-stone-200 pb-1.5">Publication Dossier</div>
+            <div class="flex justify-between"><span class="text-stone-500">Author:</span><span class="font-bold text-stone-900">SAMUELSON G</span></div>
+            <div class="flex justify-between"><span class="text-stone-500">Role:</span><span class="font-medium text-stone-800">Sole &amp; Corresponding Author</span></div>
+            <div class="flex justify-between"><span class="text-stone-500">Baseline Propulsion:</span><span class="font-medium text-stone-800">1 MW Direct Fusion Drive</span></div>
+            <div class="flex justify-between"><span class="text-stone-500">Shielding Integral:</span><span class="font-medium text-stone-800">20 T·m HTS + Low-Z</span></div>
+            <div class="flex justify-between"><span class="text-stone-500">ECLSS Benchmark:</span><span class="font-medium text-stone-800">730-Day HELIOS (4 Crew)</span></div>
+            <div class="flex justify-between"><span class="text-stone-500">Standards:</span><span class="font-medium text-stone-800">AIAA S-080/081, ISO 14623</span></div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-6 border-t border-stone-200">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800 mb-2">Abstract &amp; Core Quantitative Findings</h3>
+          <p class="text-sm text-stone-700 leading-relaxed">
+            Analytical derivations and system-level trade studies demonstrate that coupling low-Z passive spallation layers upstream of a <strong>20 T·m YBCO/MgB<sub>2</sub></strong> superconducting magnetic shield maximizes Lorentz deflection of fragmented GCR heavy ions, while hybridizing <strong>Rb-based Mach-Zehnder cold-atom interferometers</strong> with classical strategic-grade optical gyroscopes bounds long-term inertial navigation drift below <strong>1 km/h</strong> without sacrificing dynamic range. Furthermore, integrating a <strong>97% hydrogen-recycling Bosch reactor</strong> or MOXIE-derived solid oxide co-electrolyzer (SOCE) reduces cumulative 730-day metabolic waste mass by <strong>52.1%</strong> relative to reverse water-gas shift (RWGS) baselines, establishing a self-consistent mass, power, and thermal blueprint across the solar system.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-6">
+          <div class="p-4 rounded-xl bg-slate-900 text-white">
+            <div class="text-xs text-slate-300 uppercase font-semibold">DFD Specific Impulse</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-amber-300 mt-1">&gt;10,000 s</div>
+            <div class="text-xs text-slate-300 mt-1">1 MW module • 1–10 kW/kg specific power</div>
+          </div>
+          <div class="p-4 rounded-xl bg-teal-900 text-white">
+            <div class="text-xs text-teal-200 uppercase font-semibold">ZBO Propellant Margin</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-white mt-1">25.5% LAPM</div>
+            <div class="text-xs text-teal-100 mt-1">0% boil-off • Survives 6/7 cooler failures</div>
+          </div>
+          <div class="p-4 rounded-xl bg-stone-800 text-white">
+            <div class="text-xs text-stone-300 uppercase font-semibold">Quantum IMU Precision</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-amber-300 mt-1">1–10 μGal</div>
+            <div class="text-xs text-stone-300 mt-1">Drift &lt;1 km/h • Eötvös η ~ 10<sup>-12</sup></div>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-800 text-white">
+            <div class="text-xs text-amber-100 uppercase font-semibold">ECLSS Waste Reduction</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-white mt-1">-52.1% Mass</div>
+            <div class="text-xs text-amber-100 mt-1">378.48 kg solid C(s) vs. 789.69 kg CO</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-lg font-bold text-stone-900">Cross-Domain Systems Integration Synergies (Section 6)</h3>
+            <p class="text-xs sm:text-sm text-stone-600">Select each second-order architectural synergy below to inspect how physical outputs from one subsystem eliminate mass or power penalties in another.</p>
+          </div>
+          <span class="text-xs font-medium px-2.5 py-1 rounded bg-teal-50 text-teal-800 border border-teal-200 self-start">Interactive Matrix</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-5">
+          <button type="button" data-synergy="thermal" class="synergy-btn text-left p-4 rounded-xl border-2 border-slate-800 bg-slate-50 transition">
+            <div class="text-xs font-bold uppercase text-slate-700">Synergy I • Cryo-Magnetic-Propulsive</div>
+            <div class="font-bold text-stone-900 mt-1">❄ Shared Two-Stage BAC Thermal Symbiosis</div>
+          </button>
+          <button type="button" data-synergy="carbon" class="synergy-btn text-left p-4 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 transition">
+            <div class="text-xs font-bold uppercase text-teal-700">Synergy II • ECLSS-to-Shielding Loop</div>
+            <div class="font-bold text-stone-900 mt-1">♻ Stoichiometric Carbon-Shield Mass Recycling</div>
+          </button>
+          <button type="button" data-synergy="aero" class="synergy-btn text-left p-4 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 transition">
+            <div class="text-xs font-bold uppercase text-amber-700">Synergy III • Quantum-Guided Entry</div>
+            <div class="font-bold text-stone-900 mt-1">⚛ CAI-MDS Rarefied Aerocapture Guidance</div>
+          </button>
+        </div>
+
+        <div id="synergyDetailBox" class="p-5 rounded-xl bg-stone-50 border border-stone-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 id="synTitle" class="font-bold text-base text-slate-900">Synergy I: Cryogenic-Superconducting-Propulsive Thermal Symbiosis</h4>
+            <span id="synBadge" class="text-xs font-mono px-2.5 py-0.5 rounded bg-slate-800 text-amber-300">DFD + ZBO + 20 T·m HTS</span>
+          </div>
+          <p id="synDesc" class="text-sm text-stone-700 leading-relaxed">
+            In traditional spacecraft studies, active magnetic radiation shielding (20 T·m HTS coils), zero-boil-off cryogenic propellant storage (LH<sub>2</sub> at 20.7 K and LOX at 90 K), and Direct Fusion Drive superconducting magnet coils are penalized independently for their cryogenic mass and power budgets. By unifying these subsystems onto a shared two-stage Broad Area Cooling (BAC) thermal bus—combining deep-space photonic coatings (&lt;0.3% solar absorptance) with 95 K pulse-tube and 20.7 K Joule-Thomson cryocoolers powered directly by the 1 MW DFD auxiliary electrical tap—the spaceship maintains its YBCO/MgB<sub>2</sub> radiation shield and propellant depot in a zero-boil-off superconducting state with minimal marginal mass penalty.
+          </p>
+          <div id="synMetrics" class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs">
+            <div class="p-3 rounded-lg bg-white border border-stone-200"><strong class="text-slate-800 block">Power Source:</strong>1 MW DFD auxiliary electrical tap</div>
+            <div class="p-3 rounded-lg bg-white border border-stone-200"><strong class="text-slate-800 block">Thermal Bus:</strong>95 K Pulse-Tube + 20.7 K JT Loop</div>
+            <div class="p-3 rounded-lg bg-white border border-stone-200"><strong class="text-slate-800 block">Combined Loads:</strong>LH<sub>2</sub>/LOX Tanks + HTS Coils</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hub-astro" class="scroll-mt-28 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Section 1 • Astrodynamics &amp; Trajectory Control</span>
+          <h2 class="text-2xl font-bold text-stone-900 mt-1">Non-Keplerian Low-Thrust Optimal Control &amp; Aeroassisted Orbital Transfer</h2>
+          <p class="text-sm text-stone-700 leading-relaxed mt-2">
+            High-specific-impulse fusion propulsion operates in a continuous-thrust regime where propulsive acceleration rivals solar and planetary gravitational perturbations. This section presents the analytical Gauss variational steering laws, singularity-free modified equinoctial Lyapunov Q-law control equations, and high-altitude rarefied aeroassisted orbital capture mechanics (aerocapture, aerobraking, and aerogravity assist) that eliminate propellant-prohibitive insertion burns.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 bg-stone-50 rounded-xl border border-stone-200 p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-stone-900 text-base">Interactive Orbital Element Maneuver Efficiency (η<sub>COE</sub>)</h3>
+                <p class="text-xs text-stone-600">Adjust eccentricity (e) and argument of periapsis (ω) to observe where thrusting maximizes instantaneous orbital element change across 0°–360° true anomaly (θ).</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-white p-3.5 rounded-lg border border-stone-200 text-xs">
+              <div>
+                <div class="flex justify-between font-semibold mb-1">
+                  <label for="sliderEcc">Orbital Eccentricity (e)</label>
+                  <span id="valEcc" class="font-mono text-slate-800">0.35</span>
+                </div>
+                <input id="sliderEcc" type="range" min="0.05" max="0.75" step="0.05" value="0.35" class="w-full accent-slate-800" />
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold mb-1">
+                  <label for="sliderOmega">Arg. of Periapsis (ω)</label>
+                  <span id="valOmega" class="font-mono text-slate-800">45°</span>
+                </div>
+                <input id="sliderOmega" type="range" min="0" max="180" step="15" value="45" class="w-full accent-amber-700" />
+              </div>
+            </div>
+
+            <div class="chart-container">
+              <canvas id="astroChart"></canvas>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs bg-white p-3 rounded-lg border border-stone-200">
+              <div><span class="text-stone-500 block">Max η<sub>a</sub> (θ=0°):</span><strong id="kpiEtaA" class="font-mono text-slate-900">0.694</strong></div>
+              <div><span class="text-stone-500 block">Max η<sub>e</sub> (θ=180°):</span><strong id="kpiEtaE" class="font-mono text-slate-900">1.000</strong></div>
+              <div><span class="text-stone-500 block">Max η<sub>i</sub>:</span><strong id="kpiEtaI" class="font-mono text-slate-900">0.733</strong></div>
+              <div><span class="text-stone-500 block">1.0→1.52 AU ΔV:</span><strong class="font-mono text-teal-800">35.5 km/s</strong></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-4 rounded-xl bg-slate-900 text-stone-100 space-y-3 text-xs sm:text-sm">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-300">Governing Astrodynamic Formulations</div>
+              <div class="p-3 rounded-lg bg-slate-800/90 border border-slate-700 math-block">
+                <div class="text-xs text-slate-400 font-sans mb-1">1. Secular Low-Thrust Spiral ΔV (Coaxial Orbits):</div>
+                <div>ΔV = f · ToF = 2π | √(μ / ā<sub>0</sub>) − √(μ / ā<sub>f</sub>) |</div>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-800/90 border border-slate-700 math-block">
+                <div class="text-xs text-slate-400 font-sans mb-1">2. Lyapunov Q-Law Candidate &amp; Periapsis Barrier:</div>
+                <div>Q = (1 + W<sub>p</sub>P) ∑ S<sub>∝</sub>W<sub>∝</sub> [ (∝ − ∝<sub>t</sub>) / ∝̇<sub>xx</sub> ]<sup>2</sup></div>
+                <div class="mt-1">P = exp[ k (1 − r<sub>p</sub> / r<sub>p,min</sub>) ]</div>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-800/90 border border-slate-700 math-block">
+                <div class="text-xs text-slate-400 font-sans mb-1">3. Closed-Loop Optimal Thrust Steering Angles:</div>
+                <div>α* = atan2(−D<sub>2</sub>, −D<sub>1</sub>), &nbsp; β* = arctan( −D<sub>3</sub> / √(D<sub>1</sub><sup>2</sup> + D<sub>2</sub><sup>2</sup>) )</div>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Transforming classical orbital elements into modified equinoctial coordinates (<em>p, f<sub>eq</sub>, g<sub>eq</sub>, h<sub>eq</sub>, k<sub>eq</sub>, L</em>) removes singularities at <em>e = 0</em> and <em>i = 0</em>, while coasting arcs trigger automatically when relative effectivity η<sub>r</sub> drops below threshold.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2.5 text-xs">
+              <div class="font-bold uppercase tracking-wider text-amber-900">Aeroassisted Orbital Transfer Regimes (Section 1.2)</div>
+              <div class="space-y-2 text-stone-700">
+                <div class="p-2.5 rounded bg-white border border-amber-100">
+                  <strong class="text-stone-900">Aerocapture:</strong> Single deep atmospheric pass dissipating hyperbolic excess energy into a captured ellipse without propellant burn.
+                </div>
+                <div class="p-2.5 rounded bg-white border border-amber-100">
+                  <strong class="text-stone-900">Aerobraking:</strong> Multi-pass walk-in, main-phase, and walk-out sequence from an eccentric capture orbit (proven on 8 missions &gt;100 kg: Magellan, MGS, Mars Odyssey, MRO).
+                </div>
+                <div class="p-2.5 rounded bg-white border border-amber-100">
+                  <strong class="text-stone-900">Aerogravity Assist (AGA) &amp; Rarefied Corridor:</strong> Modulates hypersonic L/D inside high-altitude Knudsen regimes (<em>Kn = λ / L ≳ 1</em>), bounded above by minimum decay and below by peak heat flux and appendage load limits.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <h3 class="text-sm font-bold text-stone-900 mb-2">Table 1: Analytical Steering Laws &amp; Maneuver Efficiencies for Classical Orbital Elements</h3>
+          <div class="overflow-x-auto rounded-xl border border-stone-200">
+            <table class="min-w-full divide-y divide-stone-200 text-xs">
+              <thead class="bg-stone-100 text-stone-800 font-bold">
+                <tr>
+                  <th class="px-3 py-2.5 text-left">Orbital Element (COE)</th>
+                  <th class="px-3 py-2.5 text-left">Optimal In-Plane Pitch (α*)</th>
+                  <th class="px-3 py-2.5 text-left">Optimal Out-of-Plane Yaw (β*)</th>
+                  <th class="px-3 py-2.5 text-left">Optimal True Anomaly (θ<sub>max</sub>)</th>
+                  <th class="px-3 py-2.5 text-left">Instantaneous Maneuver Efficiency (η<sub>COE</sub>)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-200 bg-white">
+                <tr>
+                  <td class="px-3 py-2 font-semibold text-slate-900">Semi-Major Axis (a)</td>
+                  <td class="px-3 py-2 font-mono">arctan(e·sinθ / (1 + e·cosθ))</td>
+                  <td class="px-3 py-2 font-mono">0</td>
+                  <td class="px-3 py-2">θ<sub>a,max</sub> = 0 (Periapsis)</td>
+                  <td class="px-3 py-2 font-mono">‖V‖ √[ a(1−e) / (μ(1+e)) ]</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2 font-semibold text-slate-900">Eccentricity (e)</td>
+                  <td class="px-3 py-2 font-mono">arctan(sinθ / (cosθ + cosE))</td>
+                  <td class="px-3 py-2 font-mono">0</td>
+                  <td class="px-3 py-2">θ<sub>e,max</sub> = π (Apoapsis)</td>
+                  <td class="px-3 py-2 font-mono">(1 + 2e·cosθ + cos<sup>2</sup>θ) / [2(1 + e·cosθ)]</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2 font-semibold text-slate-900">Inclination (i)</td>
+                  <td class="px-3 py-2 font-mono">0</td>
+                  <td class="px-3 py-2 font-mono">sgn(cos(ω+θ)) · π/2</td>
+                  <td class="px-3 py-2 font-mono">sin(θ<sub>i</sub> + ω) = −e·sinω</td>
+                  <td class="px-3 py-2 font-mono">|cos(ω+θ)|/(1+e·cosθ)·[√(1−e<sup>2</sup>sin<sup>2</sup>ω)−e|cosω|]</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2 font-semibold text-slate-900">RAAN (Ω)</td>
+                  <td class="px-3 py-2 font-mono">0</td>
+                  <td class="px-3 py-2 font-mono">sgn(sin(ω+θ)) · π/2</td>
+                  <td class="px-3 py-2 font-mono">cos(θ<sub>Ω</sub> + ω) = −e·cosω</td>
+                  <td class="px-3 py-2 font-mono">|sin(ω+θ)|/(1+e·cosθ)·[√(1−e<sup>2</sup>cos<sup>2</sup>ω)−e|sinω|]</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2 font-semibold text-slate-900">Arg. of Periapsis (ω)</td>
+                  <td class="px-3 py-2 font-mono">arctan((1+e·cosθ)/(2+e·cosθ)·cotθ)</td>
+                  <td class="px-3 py-2 font-mono">0 (Coplanar)</td>
+                  <td class="px-3 py-2 font-mono">cosθ<sub>ω</sub> via cubic root (1−e<sup>2</sup>)/e<sup>3</sup></td>
+                  <td class="px-3 py-2 font-mono">[(1+sin<sup>2</sup>θ)/(1+e·cosθ)] · [(1+e·cosθ<sub>ω</sub>)/(1+sin<sup>2</sup>θ<sub>ω</sub>)]</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hub-propulsion" class="scroll-mt-28 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Section 2 • Propulsion &amp; Cryogenic Thermodynamics</span>
+          <h2 class="text-2xl font-bold text-stone-900 mt-1">Direct Fusion Drive (DFD) &amp; Two-Stage Zero Boil-Off (ZBO) Cryogenic Storage</h2>
+          <p class="text-sm text-stone-700 leading-relaxed mt-2">
+            Propulsive architecture scales across two complementary vessel classes: sub-kilowatt U-class autonomous scouts propelled by high-density CAT plasma thrusters, and the primary crewed transport driven by a 1 MW Direct Fusion Drive (DFD). To prevent propellant loss during multi-year deep-space coasts where Bond numbers satisfy <em>Bo ≪ 1</em>, tanks integrate a hybrid active-passive Zero Boil-Off (ZBO) system validated under NASA CFMPP and MIT THERMOS stress testing.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-5 rounded-xl bg-slate-900 text-white space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Primary Crewed Propulsion</span>
+                <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-teal-300">Princeton FRC DFD</span>
+              </div>
+              <h3 class="text-lg font-bold">Direct Fusion Drive (1 MW Baseline)</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Unlike indirect fusion concepts that suffer massive Brayton/Rankine radiator penalties, DFD heats a cool propellant Scrape-Off Layer (SOL) directly via magnetic coupling with aneutronic field-reversed configuration (FRC) fusion products, exhausting through a magnetic nozzle while tapping auxiliary electricity.
+              </p>
+              <div class="grid grid-cols-2 gap-2.5 pt-1 text-xs">
+                <div class="p-2.5 rounded bg-slate-800 border border-slate-700">
+                  <span class="text-slate-400 block">Specific Impulse</span>
+                  <strong class="text-amber-300 font-mono text-sm">&gt; 10,000 s</strong>
+                </div>
+                <div class="p-2.5 rounded bg-slate-800 border border-slate-700">
+                  <span class="text-slate-400 block">Specific Power</span>
+                  <strong class="text-teal-300 font-mono text-sm">1 – 10 kW/kg</strong>
+                </div>
+                <div class="p-2.5 rounded bg-slate-800 border border-slate-700">
+                  <span class="text-slate-400 block">U-Class Scout Bus</span>
+                  <strong class="text-white font-mono text-sm">CAT Plasma (&lt;2 kg)</strong>
+                </div>
+                <div class="p-2.5 rounded bg-slate-800 border border-slate-700">
+                  <span class="text-slate-400 block">EML2 Staging Depot</span>
+                  <strong class="text-white font-mono text-sm">330 t (8 Tanks)</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2.5 text-xs">
+              <div class="font-bold text-stone-900 uppercase tracking-wider">Microgravity Cryogenic Fluid Physics (Bo = ρgL<sup>2</sup>/σ ≪ 1)</div>
+              <ul class="space-y-1.5 text-stone-700 list-disc pl-4">
+                <li><strong>Thermal Control Coatings:</strong> Standard space coatings absorb 6% solar flux (~80 W/m<sup>2</sup> at 1 AU); photonic metamaterials absorb <strong>&lt;0.3%</strong> to passively hold &lt;90 K.</li>
+                <li><strong>Two-Stage ZBO Loop:</strong> 60-layer MLI + tank-welded Broad Area Cooling (BAC) tubes with <strong>95 K</strong> pulse-tube cooler (10 W lift) and <strong>20.7 K</strong> Joule-Thomson cooler (10.06 W lift for LH<sub>2</sub>; 90 K holds 70 mt LOX for 400 days).</li>
+                <li><strong>Capillary LAD Wicking:</strong> LCH<sub>4</sub> exhibits highest wicking height; LOX wicks slower than LH<sub>2</sub> isothermally but surpasses LH<sub>2</sub> when superheated.</li>
+                <li><strong>Matched Alloys:</strong> Identical steel alloys for tank shell, slosh baffles, and BAC tubes eliminate cryogenic weld fatigue.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-stone-50 rounded-xl border border-stone-200 p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-stone-900 text-base">ZBO Resilience Stress-Test: Lunar Ascent Propellant Margin (LAPM)</h3>
+                <p class="text-xs text-stone-600">Compare Passive MLI-only storage against the Hybrid Active-Passive <code class="font-mono text-slate-800">023-MCB</code> architecture across MLI Degradation Factors (DF = 1.0× to 8.0×).</p>
+              </div>
+              <div class="flex gap-1.5 text-xs">
+                <button type="button" data-cryomode="all" class="cryo-mode-btn px-2.5 py-1 rounded bg-slate-800 text-white font-medium">All Curves</button>
+                <button type="button" data-cryomode="fault" class="cryo-mode-btn px-2.5 py-1 rounded bg-white border border-stone-300 text-stone-700 font-medium">6/7 Cooler Fault</button>
+              </div>
+            </div>
+
+            <div class="chart-container">
+              <canvas id="cryoChart"></canvas>
+            </div>
+
+            <div class="p-3.5 rounded-lg bg-white border border-stone-200 text-xs text-stone-700 leading-relaxed">
+              <strong class="text-teal-800">Key Takeaway:</strong> Purely passive MLI architectures breach the <strong>10% minimum crew-safety margin</strong> as soon as MLI degradation exceeds <strong>1.2×</strong> nominal. The hybrid <code class="font-mono">023-MCB</code> ZBO system delivers a <strong>25.5% LAPM</strong> across 15 orbital tanker refills and stays safely above the 10% threshold even under simultaneous failure of <strong>6 out of 7 cryocoolers</strong> or an <strong>8×</strong> MLI degradation anomaly.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hub-quantum" class="scroll-mt-28 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-800">Section 3 • Quantum Inertial Sensing &amp; Autonomous Operations</span>
+          <h2 class="text-2xl font-bold text-stone-900 mt-1">Cold Atom Interferometry (CAI) &amp; Goal-Based Mission Data System (MDS)</h2>
+          <p class="text-sm text-stone-700 leading-relaxed mt-2">
+            At interplanetary distances, Earth-based radiometric tracking suffers light-time latency and angular dilution. By trapping <em>N ~ 10<sup>6</sup></em> laser-cooled <sup>85</sup>Rb/<sup>87</sup>Rb atoms in a three-pulse (π/2 − π − π/2) Mach-Zehnder light-pulse atom interferometer and fusing the drift-free quantum output with high-bandwidth classical optical gyroscopes inside JPL's Goal-Based MDS framework, the spaceship achieves autonomous deep-space navigation.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 bg-stone-50 rounded-xl border border-stone-200 p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-stone-900 text-base">Interactive Matter-Wave Interferometer Simulator</h3>
+                <p class="text-xs text-stone-600">Adjust microgravity interrogation time (<em>T</em>) and fringe contrast (<em>C</em>) to inspect quantum fringe probability <em>P(ΔΦ)</em> or compare 30-day free-inertial drift.</p>
+              </div>
+              <div class="flex gap-1.5 text-xs">
+                <button type="button" data-qview="fringe" class="q-view-btn px-2.5 py-1 rounded bg-slate-800 text-white font-medium">Mach-Zehnder Fringes</button>
+                <button type="button" data-qview="drift" class="q-view-btn px-2.5 py-1 rounded bg-white border border-stone-300 text-stone-700 font-medium">30-Day Drift Bound</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-white p-3.5 rounded-lg border border-stone-200 text-xs">
+              <div>
+                <div class="flex justify-between font-semibold mb-1">
+                  <label for="sliderTau">Interrogation Time (T)</label>
+                  <span id="valTau" class="font-mono text-slate-800">100 ms</span>
+                </div>
+                <input id="sliderTau" type="range" min="20" max="250" step="10" value="100" class="w-full accent-slate-800" />
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold mb-1">
+                  <label for="sliderContrast">Fringe Contrast (C)</label>
+                  <span id="valContrast" class="font-mono text-teal-800">0.80</span>
+                </div>
+                <input id="sliderContrast" type="range" min="0.40" max="0.95" step="0.05" value="0.80" class="w-full accent-teal-700" />
+              </div>
+            </div>
+
+            <div class="chart-container">
+              <canvas id="quantumChart"></canvas>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-xs bg-white p-3 rounded-lg border border-stone-200">
+              <div><span class="text-stone-500 block">Scale Factor (k<sub>eff</sub>T<sup>2</sup>):</span><strong id="kpiScale" class="font-mono text-slate-900">1.61×10<sup>5</sup> rad/(m/s<sup>2</sup>)</strong></div>
+              <div><span class="text-stone-500 block">Quantum Shot Noise σ<sub>Δφ</sub>:</span><strong id="kpiShot" class="font-mono text-teal-800">1.25 mrad</strong></div>
+              <div><span class="text-stone-500 block">Hybrid Drift Bound:</span><strong class="font-mono text-amber-800">&lt; 1.0 km/h</strong></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-4 rounded-xl bg-slate-900 text-stone-100 space-y-2.5 text-xs">
+              <div class="font-bold uppercase tracking-wider text-amber-300">Stimulated Raman Phase &amp; Shot Noise Equations</div>
+              <div class="p-2.5 rounded bg-slate-800 border border-slate-700 math-block">
+                <div class="text-slate-400 font-sans mb-1">Total Interferometric Phase Shift:</div>
+                <div>ΔΦ = k<sub>eff</sub>·a T<sup>2</sup> + 2k<sub>eff</sub>·(Ω × v) T<sup>2</sup> − α<sub>chirp</sub>T<sup>2</sup> + φ<sub>sys</sub></div>
+              </div>
+              <div class="p-2.5 rounded bg-slate-800 border border-slate-700 math-block">
+                <div class="text-slate-400 font-sans mb-1">Excited-Port Transition &amp; Quantum Projection Noise:</div>
+                <div>P(ΔΦ) = P<sub>0</sub> − (C/2)cos(ΔΦ), &nbsp; σ<sub>Δφ</sub> = √[ ∑ 1 / (N<sub>i</sub>C<sub>i</sub><sup>2</sup>) ]</div>
+              </div>
+              <p class="text-slate-300 leading-relaxed pt-1">
+                A 1 GHz fiber-optic phase modulator sweeps α<sub>chirp</sub> (~ ±2π × 25.1 MHz/s) in &lt;200 μs to lock onto the central fringe up to 0.1 g (2.3×10<sup>-4</sup> g single-shot sensitivity), while dual-species <sup>85</sup>Rb/<sup>87</sup>Rb operation tests the Weak Equivalence Principle to η ~ 10<sup>-12</sup>.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2 text-xs">
+              <div class="font-bold uppercase tracking-wider text-stone-900">Hybrid Classical Co-Sensors &amp; JPL MDS Autonomy</div>
+              <div class="space-y-1.5 text-stone-700">
+                <div class="p-2 rounded bg-white border border-stone-200">
+                  <strong>Northrop Grumman SIRU:</strong> 7 kg, 40 W, 0.0005°/hr bias stability, 5 ppm scale factor stability.
+                </div>
+                <div class="p-2 rounded bg-white border border-stone-200">
+                  <strong>Airbus iXBlue Astrix 200 + Italian Spring Accel.:</strong> 12 kg / 20 W (100 Hz FOG) + 6 kg / 12 W (1 μGal accelerometer) bridge CAI dead time and unwrap 2πn fringe ambiguities.
+                </div>
+                <div class="p-2 rounded bg-white border border-stone-200">
+                  <strong>JPL Mission Data System (MDS):</strong> Goal-network state analysis unifies nominal control and fault recovery in AADL latency-verified loops.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hub-radiation" class="scroll-mt-28 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Section 4 • Radiation Protection &amp; Structural Materials</span>
+          <h2 class="text-2xl font-bold text-stone-900 mt-1">Hybrid Magneto-Passive GCR Shielding &amp; Hypersonic Hull Metallurgy</h2>
+          <p class="text-sm text-stone-700 leading-relaxed mt-2">
+            Deep-space crews face episodic Solar Particle Events (SPEs) and isotropic Galactic Cosmic Rays (GCRs: 85% protons, 14% alphas, 1% HZE ions from C to Fe at 0.1 to &gt;10 GeV/n). Placing a low-Z hydrogen-rich spallation layer upstream of a 20 T·m High-Temperature Superconductor (HTS) magnetic shield fragments heavy HZE nuclei into lower mass-to-charge (A/Z) particles before Lorentz deflection.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-6 bg-stone-50 rounded-xl border border-stone-200 p-5 space-y-4">
+            <div>
+              <h3 class="font-bold text-stone-900 text-base">PHITS/OLTARIS Dose Attenuation &amp; Composite Mass Savings</h3>
+              <p class="text-xs text-stone-600">Absorbed dose reduction at 1 GeV/nucleon across GCR species via low-Z polyethylene (PE) spallation, plus total mass savings of hybrid PE/Al and W–Bi<sub>2</sub>O<sub>3</sub> laminates vs. monolithic Aluminum.</p>
+            </div>
+            <div class="chart-container">
+              <canvas id="radiationChart"></canvas>
+            </div>
+            <div class="p-3 rounded-lg bg-white border border-stone-200 text-xs text-stone-700">
+              <strong>Lorentz Gyroradius Scaling:</strong> <span class="math-block">F<sub>L</sub> = q(v × B) ⇒ R<sub>L</sub> = γm<sub>0</sub>v<sub>⊥</sub> / (|q|B) = R<sub>rig</sub> / B</span>. Fragmenting incoming <sup>56</sup>Fe ions in the upstream low-Z layer lowers magnetic rigidity <em>R<sub>rig</sub></em>, boosting deflection efficiency across the 20 T·m YBCO/MgB<sub>2</sub> field envelope.
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-4">
+            <div class="p-5 rounded-xl bg-stone-50 border border-stone-200 space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-800">Interactive 3-Stage Hybrid Shielding Pipeline</div>
+              <div class="grid grid-cols-3 gap-2 text-xs">
+                <button type="button" data-shield="stage1" class="shield-stage-btn p-2.5 rounded-lg bg-slate-800 text-white font-semibold text-left">Stage 1: Upstream Low-Z Spallation</button>
+                <button type="button" data-shield="stage2" class="shield-stage-btn p-2.5 rounded-lg bg-white border border-stone-300 text-stone-800 font-semibold text-left">Stage 2: 20 T·m HTS Magnetosphere</button>
+                <button type="button" data-shield="stage3" class="shield-stage-btn p-2.5 rounded-lg bg-white border border-stone-300 text-stone-800 font-semibold text-left">Stage 3: Canceling Coils &amp; Al-Li Hull</button>
+              </div>
+              <div id="shieldStageInfo" class="p-4 rounded-lg bg-white border border-stone-200 text-xs space-y-1.5 text-stone-700">
+                <div class="font-bold text-stone-900 text-sm">Stage 1: Upstream Low-Z Spallation Wall (Al + LiH/UHMPE + Recycled Bosch Carbon)</div>
+                <p>Positioned outside the magnetic field volume. Maximizes electronic stopping power per unit areal density while minimizing secondary neutron production, shattering heavy HZE ions (27.9% dose drop for 1 GeV/n C ions) into lighter fragments with lower A/Z ratios.</p>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-xl bg-white border border-stone-200 space-y-3 text-xs">
+              <div class="font-bold uppercase tracking-wider text-stone-900">Structural Alloys, TPS &amp; Qualification Standards (Section 4.3)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-stone-700">
+                <div class="p-3 rounded-lg bg-stone-50 border border-stone-200">
+                  <strong class="text-slate-900 block">Primary Hull &amp; Cryo Tanks</strong>
+                  Aluminum-Lithium Alloy 2195 (Al-Li 2195) joined via Friction Stir Welding (FSW) for high cryogenic fracture toughness.
+                </div>
+                <div class="p-3 rounded-lg bg-stone-50 border border-stone-200">
+                  <strong class="text-slate-900 block">Bulkheads, Gimbals &amp; Liners</strong>
+                  Ti-6Al-4V (AMS 4911), 17-4PH stainless steel (AMS 5643), and VPS Cu-8Cr-4Nb thruster chamber liners.
+                </div>
+                <div class="p-3 rounded-lg bg-stone-50 border border-stone-200">
+                  <strong class="text-slate-900 block">Hypersonic Aerocapture TPS</strong>
+                  Ultra-High-Temperature Ceramic Matrix Composites: C/SiC and C/HfC leading edges + phthalonitrile secondary structures.
+                </div>
+                <div class="p-3 rounded-lg bg-stone-50 border border-stone-200">
+                  <strong class="text-slate-900 block">Certification Standards</strong>
+                  AIAA S-080 / S-081, ISO 14623 leak-before-burst COPVs, MMPDS A/B-basis allowables, and NADCAP controls.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hub-eclss" class="scroll-mt-28 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Section 5 • Closed-Loop Astrobiological &amp; Chemical Life Support</span>
+          <h2 class="text-2xl font-bold text-stone-900 mt-1">730-Day HELIOS Oxygen Recovery &amp; Carbon-Hydrogen Loop Closure</h2>
+          <p class="text-sm text-stone-700 leading-relaxed mt-2">
+            A 4-person crew generates metabolic CO<sub>2</sub> at a nominal CDRA processing rate of 88.0 g/hr (2.0 mol/hr) alongside ~2.3 kg/day/person of hygiene water. Use the interactive mission simulator below to scale cumulative metabolic waste mass and recoverable solid carbon shielding cartridges across all five competing chemical revitalization pathways.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 bg-stone-50 rounded-xl border border-stone-200 p-5 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-white p-3.5 rounded-lg border border-stone-200 text-xs">
+              <div>
+                <div class="flex justify-between font-semibold mb-1">
+                  <label for="sliderDays">Mission Duration (Days)</label>
+                  <span id="valDays" class="font-mono text-slate-800">730 Days (HELIOS)</span>
+                </div>
+                <input id="sliderDays" type="range" min="180" max="1095" step="30" value="730" class="w-full accent-slate-800" />
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold mb-1">
+                  <label for="sliderCrew">Crew Complement</label>
+                  <span id="valCrew" class="font-mono text-teal-800">4 Astronauts</span>
+                </div>
+                <input id="sliderCrew" type="range" min="2" max="8" step="1" value="4" class="w-full accent-teal-700" />
+              </div>
+            </div>
+
+            <div class="chart-container">
+              <canvas id="eclssChart"></canvas>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-xs bg-white p-3 rounded-lg border border-stone-200">
+              <div><span class="text-stone-500 block">Total CO<sub>2</sub> Processed:</span><strong id="kpiCo2" class="font-mono text-slate-900">1,541.8 kg</strong></div>
+              <div><span class="text-stone-500 block">Bosch Solid C(s) Output:</span><strong id="kpiCarbon" class="font-mono text-teal-800">378.5 kg</strong></div>
+              <div><span class="text-stone-500 block">5 kg Shield Cartridges:</span><strong id="kpiCartridges" class="font-mono text-amber-800">76 Units</strong></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-2.5 text-xs">
+            <div class="font-bold uppercase tracking-wider text-stone-900">Comparative Chemical Kinetics (Section 5.1)</div>
+            <div class="p-3 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="flex justify-between font-bold text-stone-900"><span>1. Sabatier (ISS Baseline)</span><span class="text-amber-800">50% O<sub>2</sub> Recovery</span></div>
+              <div class="font-mono text-stone-600 mt-0.5">CO<sub>2</sub> + 4H<sub>2</sub> ↔ 2H<sub>2</sub>O + CH<sub>4</sub></div>
+              <p class="text-stone-700 mt-1">Vents 552.61 kg CH<sub>4</sub> over 730 days (4 crew), losing 4 moles H<sub>2</sub> per mole CO<sub>2</sub>.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="flex justify-between font-bold text-stone-900"><span>2. Sabatier + Fibrous CVD Pyrolysis</span><span class="text-teal-800">100% Theoretical O<sub>2</sub></span></div>
+              <div class="font-mono text-stone-600 mt-0.5">CH<sub>4</sub> → C(s) + 2H<sub>2</sub></div>
+              <p class="text-stone-700 mt-1">Fibrous substrates prevent pore bridging and C<sub>2</sub>H<sub>2</sub> acetylene spikes seen in spheroidal powders.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="flex justify-between font-bold text-stone-900"><span>3. Reverse Water-Gas Shift (RWGS)</span><span class="text-red-800">789.69 kg CO Waste</span></div>
+              <div class="font-mono text-stone-600 mt-0.5">CO<sub>2</sub> + H<sub>2</sub> ↔ CO + H<sub>2</sub>O (~50% H<sub>2</sub> recycle)</div>
+              <p class="text-stone-700 mt-1">Accumulates toxic gaseous carbon monoxide, imposing severe tank volume and toxicity hazards.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-teal-50/80 border border-teal-200">
+              <div class="flex justify-between font-bold text-teal-950"><span>4. Series-Bosch Reactor (Baseline)</span><span class="text-teal-800">97% H<sub>2</sub> Recycle</span></div>
+              <div class="font-mono text-teal-900 mt-0.5">CO<sub>2</sub> + 2H<sub>2</sub> → 2H<sub>2</sub>O + C(s) (&gt;773 K)</div>
+              <p class="text-teal-900 mt-1">Operates &gt;773 K over Fe/Ni to decompose Hägg carbide (Fe<sub>5</sub>C<sub>2</sub>); lowest waste (378.48 kg dense C(s)) and 0.5 mol H<sub>2</sub> buffer.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-stone-50 border border-stone-200">
+              <div class="flex justify-between font-bold text-stone-900"><span>5. MOXIE-Derived Solid Oxide Co-Electrolysis (SOCE)</span><span class="text-slate-800">Direct Ceramic O<sup>2−</sup></span></div>
+              <div class="font-mono text-stone-600 mt-0.5">H<sub>2</sub>O + CO<sub>2</sub> + 2e<sup>−</sup> → H<sub>2</sub> + CO + O<sup>2−</sup></div>
+              <p class="text-stone-700 mt-1">Redox-tolerant ceramic stack co-electrolyzes steam and CO<sub>2</sub> directly into dry anode O<sub>2</sub> without a separate water electrolyzer.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <h3 class="text-sm font-bold text-stone-900 mb-2">Table 2: Multidisciplinary Subsystem Baseline Specification</h3>
+          <div class="overflow-x-auto rounded-xl border border-stone-200">
+            <table class="min-w-full divide-y divide-stone-200 text-xs">
+              <thead class="bg-stone-100 text-stone-800 font-bold">
+                <tr>
+                  <th class="px-3 py-2.5 text-left">Subsystem</th>
+                  <th class="px-3 py-2.5 text-left">Selected Baseline</th>
+                  <th class="px-3 py-2.5 text-left">Governing Mechanism</th>
+                  <th class="px-3 py-2.5 text-left">Quantitative Metrics</th>
+                  <th class="px-3 py-2.5 text-left">Integration Constraints</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-200 bg-white">
+                <tr>
+                  <td class="px-3 py-2 font-semibold text-slate-900">Primary Propulsion &amp; Power</td>
+                  <td class="px-3 py-2">Direct Fusion Drive (DFD)</td>
+                  <td class="px-3 py-2">FRC SOL plasma heating &amp; magnetic nozzle</td>
+                  <td class="px-3 py-2 font-mono">I<sub>sp</sub> &gt; 10,000 s; 1–10 kW/kg; 1 MW</td>
+                  <td class="px-3 py-2">Active cryo coil cooling &amp; μrad TVC</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2 font-semibold text-slate-900">Scout Propulsion</td>
+                  <td class="px-3 py-2">CAT Plasma Thruster (U-Class)</td>
+                  <td class="px-3 py-2">Magnetized high-density plasma</td>
+                  <td class="px-3 py-2 font-mono">1U &lt; 2 kg (100 g/U); &lt;1 yr transfer</td>
+                  <td class="px-3 py-2">Solar power &amp; SOI capture ΔV authority</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2 font-semibold text-slate-900">Cryogenic Management</td>
+                  <td class="px-3 py-2">Hybrid ZBO (023-MCB + 2-Stage)</td>
+                  <td class="px-3 py-2">60-layer MLI + BAC (95 K PT + 20.7 K JT)</td>
+                  <td class="px-3 py-2 font-mono">10 W @ 95 K &amp; 10.06 W @ 20.7 K; 25.5% LAPM</td>
+                  <td class="px-3 py-2">Survives 6/7 cooler faults &amp; 8× MLI DF</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2 font-semibold text-slate-900">Inertial Navigation</td>
+                  <td class="px-3 py-2">Hybrid <sup>85</sup>Rb/<sup>87</sup>Rb CAI + SIRU/ISA</td>
+                  <td class="px-3 py-2">3-pulse Mach-Zehnder + EKF fusion</td>
+                  <td class="px-3 py-2 font-mono">1–10 μGal; 2.3×10<sup>-4</sup> g shot; &lt;1 km/h drift</td>
+                  <td class="px-3 py-2">1 GHz (&lt;200 μs) chirp resolves π ambiguity</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2 font-semibold text-slate-900">Autonomous Control</td>
+                  <td class="px-3 py-2">JPL MDS + Q-Law Control</td>
+                  <td class="px-3 py-2">Goal-network state analysis + equinoctial Q</td>
+                  <td class="px-3 py-2 font-mono">Analytical (α*, β*); AADL-verified latency</td>
+                  <td class="px-3 py-2">Enforces periapsis r<sub>p,min</sub> &amp; coast η<sub>r</sub></td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2 font-semibold text-slate-900">Radiation Protection</td>
+                  <td class="px-3 py-2">Low-Z (PE/LiH) + HTS (YBCO/MgB<sub>2</sub>)</td>
+                  <td class="px-3 py-2">HZE nuclear spallation + Lorentz deflection</td>
+                  <td class="px-3 py-2 font-mono">20 T·m integral; &gt;27.8% mass savings</td>
+                  <td class="px-3 py-2">&gt;70 K equilibrium &amp; 3-axis canceling coils</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2 font-semibold text-slate-900">Life Support (ECLSS)</td>
+                  <td class="px-3 py-2">Series-Bosch + MOXIE SOCE</td>
+                  <td class="px-3 py-2">RWGS + CO hydrog. + Boudouard (&gt;773 K)</td>
+                  <td class="px-3 py-2 font-mono">100% theo. O<sub>2</sub>; 97% H<sub>2</sub>; 378.48 kg C(s)</td>
+                  <td class="px-3 py-2">5 kg C(s) cartridge removal &amp; halide scrub</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2 font-semibold text-slate-900">Hull &amp; Aeroshell</td>
+                  <td class="px-3 py-2">Al-Li 2195 + C/SiC &amp; C/HfC TPS</td>
+                  <td class="px-3 py-2">FSW metallic shell + UHTC composites</td>
+                  <td class="px-3 py-2 font-mono">AIAA S-080/081 &amp; ISO 14623 compliant</td>
+                  <td class="px-3 py-2">Rarefied Kn = λ/L aerocapture heat corridor</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hub-declarations" class="scroll-mt-28 space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-800">Sections 7 &amp; 8 • Indexing Metadata, Declarations &amp; Compendium</span>
+          <h2 class="text-2xl font-bold text-stone-900 mt-1">Keywords, Academic Declarations &amp; Literature Compendium</h2>
+          <p class="text-sm text-stone-700 leading-relaxed mt-2">
+            Complete publishing metadata, indexing keywords, CRediT author taxonomy statements, standards compliance declarations, and a searchable/filterable compendium of the primary technical literature synthesized by <strong>SAMUELSON G</strong>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="p-5 rounded-xl bg-stone-50 border border-stone-200 space-y-3 text-xs">
+            <div class="font-bold uppercase tracking-wider text-slate-900">Indexing Keywords</div>
+            <div>
+              <span class="font-semibold text-stone-700 block mb-1.5">Primary Indexing Keywords:</span>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-white">Interplanetary Spaceship Architecture</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-white">Direct Fusion Drive (DFD)</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-white">Low-Thrust Trajectory Optimization</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-white">Lyapunov Q-Law Control</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-white">Aeroassisted Orbital Transfer</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-white">Cold Atom Interferometry (CAI)</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-white">Quantum Inertial Navigation (QINS)</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-white">Zero Boil-Off (ZBO) Cryogenics</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-white">HTS Active Magnetic Shielding</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-white">Closed-Loop ECLSS</span>
+              </div>
+            </div>
+            <div class="pt-2">
+              <span class="font-semibold text-stone-700 block mb-1.5">Secondary / Technical Keywords:</span>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-white border border-stone-300 text-stone-700">Modified Equinoctial Elements</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-stone-300 text-stone-700">Rarefied Gas Dynamics</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-stone-300 text-stone-700">FRC Plasma</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-stone-300 text-stone-700">Broad Area Cooling (BAC)</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-stone-300 text-stone-700">Mach-Zehnder Matter-Wave</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-stone-300 text-stone-700">JPL Mission Data System</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-stone-300 text-stone-700">GCR Spallation</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-stone-300 text-stone-700">Series-Bosch Process</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-stone-300 text-stone-700">CVD Methane Pyrolysis</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-stone-300 text-stone-700">Solid Oxide Co-Electrolysis</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-stone-300 text-stone-700">C/SiC &amp; C/HfC UHTC</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-stone-300 text-stone-700">Al-Li 2195</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-xl bg-stone-50 border border-stone-200 space-y-2.5 text-xs text-stone-700 leading-relaxed">
+            <div class="font-bold uppercase tracking-wider text-slate-900">Expanded Academic &amp; Publishing Declarations</div>
+            <p><strong>Author Contributions (CRediT Taxonomy):</strong> <strong>SAMUELSON G</strong> is the sole and corresponding author responsible for Conceptualization, Methodology, Formal Mathematical Analysis, Systems Trade Investigations, Data Curation, Visualization, and Manuscript Writing.</p>
+            <p><strong>Funding &amp; Competing Interests:</strong> No specific grant or commercial funding was received. No commercial competing interests influenced the subsystem baselines reported herein.</p>
+            <p><strong>Ethical Approval &amp; Consent:</strong> Not applicable; no human or animal experimentation was performed. All crew metabolic and radiation dose metrics rely on established numerical frameworks (HELIOS, PHITS, OLTARIS, HZETRN) and NASA BVAD standards. Full consent for publication is granted by <strong>SAMUELSON G</strong>.</p>
+            <p><strong>Dual-Use, Standards Compliance &amp; Acknowledgments:</strong> Synthesized exclusively from unclassified civil space literature conforming to <strong>AIAA S-080/S-081</strong>, <strong>ISO 14623</strong>, <strong>MMPDS</strong>, <strong>NADCAP</strong>, and <strong>COSPAR</strong> planetary protection frameworks, acknowledging open-access repositories from NASA NTRS/JPL, ESA, European Commission JRC, AIAA, Princeton Satellite Systems, Honeywell Aerospace, and OxEon Energy.</p>
+          </div>
+        </div>
+
+        <div class="space-y-3 pt-2">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <h3 class="text-sm font-bold text-stone-900">Table 3: Technical Literature &amp; Primary Source Compendium (14 Core Entries)</h3>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <select id="refDomainFilter" aria-label="Filter References by Domain" class="px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white text-stone-800">
+                <option value="ALL">All Domains (14)</option>
+                <option value="Astrodynamics">Low-Thrust &amp; Aeroassisted Astrodynamics</option>
+                <option value="Propulsion">Fusion Propulsion &amp; Cryogenic Storage</option>
+                <option value="Quantum">Quantum Navigation &amp; Autonomy</option>
+                <option value="Radiation">Radiation Shielding &amp; Hull Materials</option>
+                <option value="ECLSS">Closed-Loop ECLSS Life Support</option>
+              </select>
+              <input id="refSearchInput" type="search" placeholder="Search author, method, or metric..." class="px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-stone-800 w-56" />
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-stone-200">
+            <table class="min-w-full divide-y divide-stone-200 text-xs">
+              <thead class="bg-stone-100 text-stone-800 font-bold">
+                <tr>
+                  <th class="px-3 py-2.5 text-left">Domain Category</th>
+                  <th class="px-3 py-2.5 text-left">Primary Technical Source / Publication</th>
+                  <th class="px-3 py-2.5 text-left">Institutional / Journal Venue</th>
+                  <th class="px-3 py-2.5 text-left">Key Technical Contribution</th>
+                </tr>
+              </thead>
+              <tbody id="refTableBody" class="divide-y divide-stone-200 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-stone-900 text-stone-300 border-t border-stone-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <strong class="text-white">Multidisciplinary Systems Architecture of an Interplanetary Spaceship</strong> • Author: <strong class="text-amber-300">SAMUELSON G</strong>
+      </div>
+      <div class="text-stone-400">
+        Interactive Research Edition • AIAA S-080/S-081, ISO 14623 &amp; COSPAR Aligned
+      </div>
+    </div>
+  </footer>
+
+  <div id="citeModal" class="fixed inset-0 z-50 hidden bg-stone-950/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-stone-200 max-w-xl w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-3">
+        <h3 class="font-bold text-base text-stone-900">Academic Citation &amp; Author Attribution</h3>
+        <button id="btnCloseCite" type="button" class="px-2.5 py-1 rounded bg-stone-100 hover:bg-stone-200 text-xs font-bold text-stone-700">✕ Close</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <span class="font-bold text-stone-700 block mb-1">APA / AIAA Citation Format:</span>
+          <div id="citeTextBox" class="p-3 rounded-lg bg-stone-100 border border-stone-200 font-mono text-stone-800 select-all leading-relaxed">
+            SAMUELSON G. (2026). Multidisciplinary Systems Architecture of an Interplanetary Spaceship: Coupled Astrodynamics, Direct Fusion Propulsion, Quantum Inertial Navigation, Hybrid Magneto-Passive Shielding, and Closed-Loop Astrobiological Life Support.
+          </div>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button id="btnCopyCite" type="button" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-semibold transition">Copy Citation</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const wrapLabel = (label, maxLen = 16) => {
+      if (label.length <= maxLen) return label;
+      const words = label.split(" ");
+      const lines = [];
+      let current = "";
+      words.forEach((word) => {
+        if ((current + " " + word).trim().length <= maxLen) {
+          current = (current + " " + word).trim();
+        } else {
+          if (current) lines.push(current);
+          current = word;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    };
+
+    const sharedTooltipConfig = {
+      backgroundColor: "#1c1917",
+      titleColor: "#fcd34d",
+      bodyColor: "#f5f5f4",
+      borderColor: "#44403c",
+      borderWidth: 1,
+      padding: 10,
+      cornerRadius: 8
+    };
+
+    const synergyData = {
+      thermal: {
+        title: "Synergy I: Cryogenic-Superconducting-Propulsive Thermal Symbiosis",
+        badge: "DFD + ZBO + 20 T·m HTS",
+        desc: "In traditional spacecraft studies, active magnetic radiation shielding (20 T·m HTS coils), zero-boil-off cryogenic propellant storage (LH2 at 20.7 K and LOX at 90 K), and Direct Fusion Drive superconducting magnet coils are penalized independently for their cryogenic mass and power budgets. By unifying these subsystems onto a shared two-stage Broad Area Cooling (BAC) thermal bus—combining deep-space photonic coatings (<0.3% solar absorptance) with 95 K pulse-tube and 20.7 K Joule-Thomson cryocoolers powered directly by the 1 MW DFD auxiliary electrical tap—the spaceship maintains its YBCO/MgB2 radiation shield and propellant depot in a zero-boil-off superconducting state with minimal marginal mass penalty.",
+        metrics: [
+          { label: "Power Source:", val: "1 MW DFD auxiliary electrical tap" },
+          { label: "Thermal Bus:", val: "95 K Pulse-Tube + 20.7 K JT Loop" },
+          { label: "Combined Loads:", val: "LH2/LOX Tanks + HTS Coils" }
+        ]
+      },
+      carbon: {
+        title: "Synergy II: Stoichiometric Carbon-Hydrogen-Shielding Mass Recycling",
+        badge: "Bosch 378.48 kg C(s) → Low-Z Shield",
+        desc: "Over a 730-day mission, a 4-crew complement processed via a standalone Sabatier system vents 552.61 kg of hydrogen-rich methane (CH4) into space, wasting both breathable oxygen potential and high-value radiation shielding mass. By replacing open-loop venting with a 97% hydrogen-recycling Bosch reactor or Sabatier + fibrous-substrate CVD methane pyrolysis unit, all metabolic hydrogen is retained within the water/oxygen loop while generating 378.48 kg of dense solid carbon (C(s)) in 5 kg cartridges. Transferring spent carbon cartridges into the forward low-Z passive spallation wall progressively augments the areal density of the upstream HZE fragmentation layer prior to entering the HTS magnetic deflection zone.",
+        metrics: [
+          { label: "Hydrogen Retention:", val: "97% H2 recycled (0.5 mol buffer)" },
+          { label: "Solid Carbon Yield:", val: "378.48 kg in 5 kg shield cartridges" },
+          { label: "Shielding Role:", val: "Augments upstream HZE fragmentation" }
+        ]
+      },
+      aero: {
+        title: "Synergy III: Quantum-Guided Rarefied Aeroassisted Capture",
+        badge: "CAI (1–10 μGal) + MDS + Kn = λ/L",
+        desc: "Executing single-pass aerocapture or aerogravity assist at outer-planet destinations requires flying within a narrow atmospheric density corridor (Kn = λ / L) where radiometric Earth updates are impossible due to light-time delay. Integrating the drift-free Cold Atom Interferometer (1–10 μGal accuracy) with the high-rate SIRU/Astrix 200 strapdown IMU inside JPL's Goal-Based MDS state estimator provides exact, real-time reconstruction of atmospheric drag perturbations and gravity gradients upon entry interface, enabling predictive-correction guidance to modulate hypersonic lift and achieve precision orbital capture without propellant expenditure.",
+        metrics: [
+          { label: "Quantum Sensor:", val: "1–10 μGal CAI + 100 Hz Astrix 200" },
+          { label: "Flight Corridor:", val: "Rarefied transition (Kn = λ/L ≳ 1)" },
+          { label: "Propellant Saved:", val: "Zero-burn planetary orbit capture" }
+        ]
+      }
+    };
+
+    document.querySelectorAll(".synergy-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".synergy-btn").forEach((b) => {
+          b.classList.remove("border-2", "border-slate-800", "bg-slate-50");
+          b.classList.add("border", "border-stone-200", "bg-white");
+        });
+        btn.classList.remove("border", "border-stone-200", "bg-white");
+        btn.classList.add("border-2", "border-slate-800", "bg-slate-50");
+        const item = synergyData[btn.dataset.synergy];
+        document.getElementById("synTitle").textContent = item.title;
+        document.getElementById("synBadge").textContent = item.badge;
+        document.getElementById("synDesc").textContent = item.desc;
+        const mBox = document.getElementById("synMetrics");
+        mBox.innerHTML = item.metrics.map((m) => `<div class="p-3 rounded-lg bg-white border border-stone-200"><strong class="text-slate-800 block">${m.label}</strong>${m.val}</div>`).join("");
+      });
+    });
+
+    const astroAngles = Array.from({ length: 37 }, (_, idx) => idx * 10);
+    const computeAstroSeries = (e, omegaDeg) => {
+      const omega = (omegaDeg * Math.PI) / 180;
+      const etaA = [];
+      const etaE = [];
+      const etaI = [];
+      const etaOmega = [];
+      const maxA = Math.sqrt((1 + e) / (1 - e));
+      const iFactor = Math.sqrt(Math.max(0, 1 - e * e * Math.sin(omega) * Math.sin(omega))) - e * Math.abs(Math.cos(omega));
+      const oFactor = Math.sqrt(Math.max(0, 1 - e * e * Math.cos(omega) * Math.cos(omega))) - e * Math.abs(Math.sin(omega));
+
+      astroAngles.forEach((deg) => {
+        const th = (deg * Math.PI) / 180;
+        const denom = 1 + e * Math.cos(th);
+        const rawA = Math.sqrt(1 + 2 * e * Math.cos(th) + e * e) / maxA;
+        etaA.push(Number(rawA.toFixed(3)));
+        const rawE = (1 + 2 * e * Math.cos(th) + Math.cos(th) * Math.cos(th)) / (2 * denom);
+        etaE.push(Number(rawE.toFixed(3)));
+        const rawI = (Math.abs(Math.cos(omega + th)) / denom) * Math.max(0, iFactor);
+        etaI.push(Number(rawI.toFixed(3)));
+        const rawO = (Math.abs(Math.sin(omega + th)) / denom) * Math.max(0, oFactor);
+        etaOmega.push(Number(rawO.toFixed(3)));
+      });
+      return { etaA, etaE, etaI, etaOmega };
+    };
+
+    const initAstro = computeAstroSeries(0.35, 45);
+    const astroChart = new Chart(document.getElementById("astroChart"), {
+      type: "line",
+      data: {
+        labels: astroAngles.map((d) => `${d}°`),
+        datasets: [
+          { label: wrapLabel("Semi-Major Axis η_a"), data: initAstro.etaA, borderColor: "#1e3a5f", backgroundColor: "#1e3a5f", tension: 0.3, pointRadius: 0, borderWidth: 2.5 },
+          { label: wrapLabel("Eccentricity η_e"), data: initAstro.etaE, borderColor: "#b45309", backgroundColor: "#b45309", tension: 0.3, pointRadius: 0, borderWidth: 2.5 },
+          { label: wrapLabel("Inclination η_i"), data: initAstro.etaI, borderColor: "#0f766e", backgroundColor: "#0f766e", tension: 0.3, pointRadius: 0, borderWidth: 2 },
+          { label: wrapLabel("RAAN η_Ω"), data: initAstro.etaOmega, borderColor: "#78716c", backgroundColor: "#78716c", borderDash: [5, 4], tension: 0.3, pointRadius: 0, borderWidth: 2 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        plugins: { tooltip: sharedTooltipConfig, legend: { labels: { boxWidth: 12, font: { size: 11 } } } },
+        scales: {
+          x: { title: { display: true, text: "True Anomaly θ (deg)", font: { size: 11 } }, ticks: { maxTicksLimit: 9, font: { size: 10 } } },
+          y: { min: 0, max: 1.05, title: { display: true, text: "Maneuver Efficiency η", font: { size: 11 } }, ticks: { font: { size: 10 } } }
+        }
+      }
+    });
+
+    const updateAstroChart = () => {
+      const e = parseFloat(document.getElementById("sliderEcc").value);
+      const omega = parseInt(document.getElementById("sliderOmega").value, 10);
+      document.getElementById("valEcc").textContent = e.toFixed(2);
+      document.getElementById("valOmega").textContent = `${omega}°`;
+      const series = computeAstroSeries(e, omega);
+      astroChart.data.datasets[0].data = series.etaA;
+      astroChart.data.datasets[1].data = series.etaE;
+      astroChart.data.datasets[2].data = series.etaI;
+      astroChart.data.datasets[3].data = series.etaOmega;
+      astroChart.update();
+      document.getElementById("kpiEtaA").textContent = Math.sqrt((1 - e) / (1 + e)).toFixed(3);
+      document.getElementById("kpiEtaE").textContent = Math.max(...series.etaE).toFixed(3);
+      document.getElementById("kpiEtaI").textContent = Math.max(...series.etaI).toFixed(3);
+    };
+    document.getElementById("sliderEcc").addEventListener("input", updateAstroChart);
+    document.getElementById("sliderOmega").addEventListener("input", updateAstroChart);
+
+    const cryoLabels = ["1.0× Nominal", "1.2× Limit", "2.5× Degraded", "5.0× Severe", "8.0× Extreme"].map((l) => wrapLabel(l, 14));
+    const cryoDatasetsAll = [
+      { label: wrapLabel("023-MCB ZBO (7/7 Coolers)"), data: [25.5, 25.4, 24.9, 23.8, 22.1], backgroundColor: "#0f766e", borderRadius: 6 },
+      { label: wrapLabel("023-MCB ZBO (6/7 Coolers Failed)"), data: [24.2, 23.5, 20.4, 15.8, 11.4], backgroundColor: "#1e3a5f", borderRadius: 6 },
+      { label: wrapLabel("Passive MLI-Only Baseline"), data: [14.8, 10.0, 1.2, 0.0, 0.0], backgroundColor: "#b45309", borderRadius: 6 },
+      { type: "line", label: wrapLabel("10% Crew Safety Floor"), data: [10, 10, 10, 10, 10], borderColor: "#dc2626", borderDash: [6, 4], borderWidth: 2, pointRadius: 0, fill: false }
+    ];
+
+    const cryoChart = new Chart(document.getElementById("cryoChart"), {
+      type: "bar",
+      data: { labels: cryoLabels, datasets: cryoDatasetsAll },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { tooltip: sharedTooltipConfig, legend: { labels: { boxWidth: 12, font: { size: 11 } } } },
+        scales: {
+          y: { min: 0, max: 30, title: { display: true, text: "Lunar Ascent Propellant Margin (%)", font: { size: 11 } }, ticks: { font: { size: 10 } } },
+          x: { ticks: { font: { size: 10 } } }
+        }
+      }
+    });
+
+    document.querySelectorAll(".cryo-mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cryo-mode-btn").forEach((b) => {
+          b.classList.remove("bg-slate-800", "text-white");
+          b.classList.add("bg-white", "border", "border-stone-300", "text-stone-700");
+        });
+        btn.classList.remove("bg-white", "border", "border-stone-300", "text-stone-700");
+        btn.classList.add("bg-slate-800", "text-white");
+        if (btn.dataset.cryomode === "fault") {
+          cryoChart.data.datasets = [cryoDatasetsAll[1], cryoDatasetsAll[2], cryoDatasetsAll[3]];
+        } else {
+          cryoChart.data.datasets = cryoDatasetsAll;
+        }
+        cryoChart.update();
+      });
+    });
+
+    let qCurrentView = "fringe";
+    const computeFringeData = (tMs, contrast) => {
+      const T = tMs / 1000;
+      const kEff = 1.61e7;
+      const accMicroG = Array.from({ length: 41 }, (_, i) => -2.0 + i * 0.1);
+      const probs = accMicroG.map((ug) => {
+        const a = ug * 1e-6 * 9.80665;
+        const dPhi = kEff * a * T * T;
+        return Number((0.5 - (contrast / 2) * Math.cos(dPhi)).toFixed(3));
+      });
+      return { labels: accMicroG.map((u) => `${u.toFixed(1)} μg`), probs, scaleFactor: kEff * T * T };
+    };
+
+    const initFringe = computeFringeData(100, 0.8);
+    const quantumChart = new Chart(document.getElementById("quantumChart"), {
+      type: "line",
+      data: {
+        labels: initFringe.labels,
+        datasets: [{ label: wrapLabel("Excited Port Probability P(ΔΦ)"), data: initFringe.probs, borderColor: "#1e3a5f", backgroundColor: "rgba(30,58,95,0.12)", fill: true, tension: 0.35, pointRadius: 0, borderWidth: 2.5 }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { tooltip: sharedTooltipConfig, legend: { labels: { boxWidth: 12, font: { size: 11 } } } },
+        scales: {
+          x: { title: { display: true, text: "Residual Acceleration Perturbation (μg)", font: { size: 11 } }, ticks: { maxTicksLimit: 9, font: { size: 10 } } },
+          y: { min: 0, max: 1, title: { display: true, text: "Transition Probability P(ΔΦ)", font: { size: 11 } }, ticks: { font: { size: 10 } } }
+        }
+      }
+    });
+
+    const updateQuantumChart = () => {
+      const tMs = parseInt(document.getElementById("sliderTau").value, 10);
+      const contrast = parseFloat(document.getElementById("sliderContrast").value);
+      document.getElementById("valTau").textContent = `${tMs} ms`;
+      document.getElementById("valContrast").textContent = contrast.toFixed(2);
+      const fData = computeFringeData(tMs, contrast);
+      const shotNoiseMrad = (1000 / (Math.sqrt(1e6) * contrast)).toFixed(2);
+      document.getElementById("kpiScale").textContent = `${fData.scaleFactor.toExponential(2)} rad/(m/s²)`;
+      document.getElementById("kpiShot").textContent = `${shotNoiseMrad} mrad`;
+
+      if (qCurrentView === "fringe") {
+        quantumChart.data.labels = fData.labels;
+        quantumChart.data.datasets = [{ label: wrapLabel("Excited Port Probability P(ΔΦ)"), data: fData.probs, borderColor: "#1e3a5f", backgroundColor: "rgba(30,58,95,0.12)", fill: true, tension: 0.35, pointRadius: 0, borderWidth: 2.5 }];
+        quantumChart.options.scales.x.title.text = "Residual Acceleration Perturbation (μg)";
+        quantumChart.options.scales.y.min = 0;
+        quantumChart.options.scales.y.max = 1;
+        quantumChart.options.scales.y.title.text = "Transition Probability P(ΔΦ)";
+      } else {
+        const days = ["Day 0", "Day 5", "Day 10", "Day 15", "Day 20", "Day 25", "Day 30"];
+        quantumChart.data.labels = days;
+        quantumChart.data.datasets = [
+          { label: wrapLabel("Classical Strategic IMU (0.0005°/hr)"), data: [0, 3.8, 15.2, 34.1, 60.6, 94.8, 136.5], borderColor: "#b45309", tension: 0.3, borderWidth: 2.5 },
+          { label: wrapLabel("Hybrid CAI + Astrix 200 EKF"), data: [0, 0.4, 0.6, 0.7, 0.8, 0.85, 0.9], borderColor: "#0f766e", tension: 0.3, borderWidth: 2.5 }
+        ];
+        quantumChart.options.scales.x.title.text = "Free-Inertial Deep-Space Coast Duration";
+        quantumChart.options.scales.y.min = 0;
+        quantumChart.options.scales.y.max = 150;
+        quantumChart.options.scales.y.title.text = "Cumulative Position Error (km)";
+      }
+      quantumChart.update();
+    };
+
+    document.getElementById("sliderTau").addEventListener("input", updateQuantumChart);
+    document.getElementById("sliderContrast").addEventListener("input", updateQuantumChart);
+    document.querySelectorAll(".q-view-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".q-view-btn").forEach((b) => {
+          b.classList.remove("bg-slate-800", "text-white");
+          b.classList.add("bg-white", "border", "border-stone-300", "text-stone-700");
+        });
+        btn.classList.remove("bg-white", "border", "border-stone-300", "text-stone-700");
+        btn.classList.add("bg-slate-800", "text-white");
+        qCurrentView = btn.dataset.qview;
+        updateQuantumChart();
+      });
+    });
+
+    new Chart(document.getElementById("radiationChart"), {
+      type: "bar",
+      data: {
+        labels: ["1 GeV/n Protons (PE)", "1 GeV/n Alphas (PE)", "1 GeV/n Carbon HZE (PE)", "Hybrid PE/Al Mass Saving"].map((l) => wrapLabel(l, 15)),
+        datasets: [
+          { label: wrapLabel("Reduction / Mass Savings (%)"), data: [1.9, 7.3, 27.9, 27.8], backgroundColor: ["#64748b", "#0f766e", "#1e3a5f", "#b45309"], borderRadius: 6 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { tooltip: sharedTooltipConfig, legend: { display: false } },
+        scales: {
+          y: { min: 0, max: 35, title: { display: true, text: "Attenuation / Mass Reduction (%)", font: { size: 11 } }, ticks: { font: { size: 10 } } },
+          x: { ticks: { font: { size: 10 } } }
+        }
+      }
+    });
+
+    const shieldStages = {
+      stage1: {
+        title: "Stage 1: Upstream Low-Z Spallation Wall (Al + LiH/UHMPE + Recycled Bosch Carbon)",
+        body: "Positioned outside the magnetic field volume. Maximizes electronic stopping power per unit areal density while minimizing secondary neutron production, shattering heavy HZE ions (27.9% dose drop for 1 GeV/n C ions) into lighter fragments with lower A/Z ratios."
+      },
+      stage2: {
+        title: "Stage 2: 20 T·m High-Temperature Superconducting (YBCO / MgB2) Magnetosphere",
+        body: "Deployed on stand-off thin-film booms operating above 70 K (or 20–40 K via the shared BAC thermal bus). Generates a 20 T·m field integral that sweeps fragmented, lower-rigidity cosmic rays away from the habitat via Lorentz deflection."
+      },
+      stage3: {
+        title: "Stage 3: Internal 3-Axis Canceling Coils & Al-Li 2195 Pressure Hull",
+        body: "Three-axis canceling coils maintain near-zero stray magnetic field inside crew quarters, while the Friction-Stir-Welded Al-Li 2195 hull and hybrid W–Bi2O3 / B4C-PEEK liners attenuate residual secondary radiation."
+      }
+    };
+
+    document.querySelectorAll(".shield-stage-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".shield-stage-btn").forEach((b) => {
+          b.classList.remove("bg-slate-800", "text-white");
+          b.classList.add("bg-white", "border", "border-stone-300", "text-stone-800");
+        });
+        btn.classList.remove("bg-white", "border", "border-stone-300", "text-stone-800");
+        btn.classList.add("bg-slate-800", "text-white");
+        const st = shieldStages[btn.dataset.shield];
+        document.getElementById("shieldStageInfo").innerHTML = `<div class="font-bold text-stone-900 text-sm">${st.title}</div><p>${st.body}</p>`;
+      });
+    });
+
+    const computeEclssData = (days, crew) => {
+      const scale = (days / 730) * (crew / 4);
+      const co2Kg = 1541.76 * scale;
+      const sabatierCh4 = 552.61 * scale;
+      const rwgsCo = 789.69 * scale;
+      const boschCarbon = 378.48 * scale;
+      return {
+        co2Kg,
+        boschCarbon,
+        cartridges: Math.ceil(boschCarbon / 5),
+        values: [
+          Number(rwgsCo.toFixed(1)),
+          Number(sabatierCh4.toFixed(1)),
+          Number(boschCarbon.toFixed(1)),
+          Number(boschCarbon.toFixed(1)),
+          Number(boschCarbon.toFixed(1))
+        ]
+      };
+    };
+
+    const initEclss = computeEclssData(730, 4);
+    const eclssChart = new Chart(document.getElementById("eclssChart"), {
+      type: "bar",
+      data: {
+        labels: ["RWGS (Toxic CO Gas)", "Sabatier (Vented CH4)", "Sabatier + CVD Pyrolysis", "Series-Bosch (97% H2)", "MOXIE-Derived SOCE"].map((l) => wrapLabel(l, 15)),
+        datasets: [{
+          label: wrapLabel("Cumulative Byproduct / Waste Mass (kg)"),
+          data: initEclss.values,
+          backgroundColor: ["#dc2626", "#b45309", "#1e3a5f", "#0f766e", "#334155"],
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { tooltip: sharedTooltipConfig, legend: { display: false } },
+        scales: {
+          y: { min: 0, title: { display: true, text: "Cumulative Waste / Byproduct Mass (kg)", font: { size: 11 } }, ticks: { font: { size: 10 } } },
+          x: { ticks: { font: { size: 10 } } }
+        }
+      }
+    });
+
+    const updateEclssChart = () => {
+      const days = parseInt(document.getElementById("sliderDays").value, 10);
+      const crew = parseInt(document.getElementById("sliderCrew").value, 10);
+      document.getElementById("valDays").textContent = days === 730 ? "730 Days (HELIOS)" : `${days} Days`;
+      document.getElementById("valCrew").textContent = `${crew} Astronauts`;
+      const res = computeEclssData(days, crew);
+      eclssChart.data.datasets[0].data = res.values;
+      eclssChart.update();
+      document.getElementById("kpiCo2").textContent = `${res.co2Kg.toFixed(1)} kg`;
+      document.getElementById("kpiCarbon").textContent = `${res.boschCarbon.toFixed(1)} kg`;
+      document.getElementById("kpiCartridges").textContent = `${res.cartridges} Units`;
+    };
+    document.getElementById("sliderDays").addEventListener("input", updateEclssChart);
+    document.getElementById("sliderCrew").addEventListener("input", updateEclssChart);
+
+    const referencesCompendium = [
+      { key: "Astrodynamics", domain: "Low-Thrust & Aeroassisted Astrodynamics", source: "Spangelo et al., Small Spacecraft Interplanetary Orbit Transfers via SEP", venue: "29th AIAA/USU Small Satellite Conf.", contrib: "U-class scaling (100 g/U), CAT plasma thruster, and orthogonal SOI capture equations" },
+      { key: "Astrodynamics", domain: "Low-Thrust & Aeroassisted Astrodynamics", source: "A Review of Spacecraft Aeroassisted Orbit Transfer Approaches", venue: "Applied Sciences (MDPI), 16(2), 573 (2026)", contrib: "Aerocapture, aerobraking, aerogravity assist (AGA), and predictive-correction guidance" },
+      { key: "Astrodynamics", domain: "Low-Thrust & Aeroassisted Astrodynamics", source: "Aerobraking: Review of the State of the Art and Required Developments", venue: "Aerospace Review Technical Compendium", contrib: "Rarefied gas dynamics (Kn = λ/L) and thermal/dynamic-pressure corridor bounds" },
+      { key: "Astrodynamics", domain: "Low-Thrust & Aeroassisted Astrodynamics", source: "Analytical Solutions for Low-Thrust Orbit Transfers & Q-Law Control", venue: "Celestial Mechanics / ESA ICATT Proc.", contrib: "Gauss variational extrema, elliptic integral secular drift, and Lyapunov Q-law control" },
+      { key: "Propulsion", domain: "Fusion Propulsion & Cryogenic Storage", source: "Thomas et al., Fusion to Pluto: Direct Fusion Drive (DFD)", venue: "NASA NIAC / Princeton Satellite Systems / IAEA", contrib: "Compact toroid DFD (Isp > 10,000 s, 1–10 kW/kg, 1 MW baseline)" },
+      { key: "Propulsion", domain: "Fusion Propulsion & Cryogenic Storage", source: "Cryogenic Fluid Management (CFM) Roadmaps & THERMOS 023-MCB", venue: "NASA NTRS / MIT IEEE Aerospace (2026) / CERN", contrib: "Two-stage ZBO cryocoolers (95 K & 20.7 K), 60-layer MLI, BAC tubes, and 25.5% LAPM" },
+      { key: "Propulsion", domain: "Fusion Propulsion & Cryogenic Storage", source: "Orbital Propellant Depots and Microgravity Cryogenic Phase Dynamics", venue: "NPJ Microgravity / PMC10954726", contrib: "Pool boiling, pool cavitation, sloshing destratification, and EML2 330 t depot sizing" },
+      { key: "Quantum", domain: "Quantum Navigation & Autonomy", source: "Travagnin, Cold Atom Interferometry for Inertial Navigation Sensors", venue: "European Commission JRC (EUR 30492 EN)", contrib: "Mach-Zehnder LPAI phase equation, shot noise, and Astrix 200 / SIRU / ISA benchmarks" },
+      { key: "Quantum", domain: "Quantum Navigation & Autonomy", source: "Battelier et al., Development of Compact Cold-Atom Sensors for INS", venue: "Proceedings of SPIE / arXiv:1605.02454", contrib: "Hybrid quantum-classical IMU operation, 2.3×10^-4 g sensitivity, and 1 GHz laser chirp" },
+      { key: "Quantum", domain: "Quantum Navigation & Autonomy", source: "Dual-Species Cold Atom WEP Tests & JPL Mission Data System (MDS)", venue: "Space Science PMC10153376 / NASA JPL MDS", contrib: "85Rb/87Rb Eötvös precision (η ~ 10^-12) and State Analysis goal-based control" },
+      { key: "Radiation", domain: "Radiation Shielding & Hull Materials", source: "A Review of Magnetic Shielding Technology & Composite Shielding", venue: "Materials (MDPI) / NASA NTRS 20190002579", contrib: "20 T·m HTS (YBCO/MgB2) active shield, PE/Al 27.8% mass savings, and HZE spallation" },
+      { key: "Radiation", domain: "Radiation Shielding & Hull Materials", source: "Aerospace Materials, Processes, and Standards Compendium", venue: "NASA STI 20010067226 / AIAA S-080/S-081", contrib: "Al-Li 2195 FSW, Cu-8Cr-4Nb liners, C/SiC & C/HfC TPS, and ISO 14623 compliance" },
+      { key: "ECLSS", domain: "Closed-Loop ECLSS Life Support", source: "730-Day HELIOS Oxygen Recovery Simulation: Sabatier, RWGS, and Bosch", venue: "Int. Conf. Environmental Systems (ICES-2026-189)", contrib: "88.0 g/hr CO2 processing, 97% Bosch H2 recycle, and 378.48 kg C(s) waste benchmark" },
+      { key: "ECLSS", domain: "Closed-Loop ECLSS Life Support", source: "Methane Pyrolysis (CVD), Series-Bosch, and MOXIE-Derived SOCE", venue: "NASA ICES / OxEon Energy / Honeywell", contrib: "Fibrous CVD carbon capture, Hägg carbide kinetics (>773 K), and solid oxide co-electrolysis" }
+    ];
+
+    const renderReferences = () => {
+      const domainVal = document.getElementById("refDomainFilter").value;
+      const searchVal = document.getElementById("refSearchInput").value.toLowerCase().trim();
+      const filtered = referencesCompendium.filter((r) => {
+        const matchDomain = domainVal === "ALL" || r.key === domainVal;
+        const matchSearch = !searchVal || `${r.domain} ${r.source} ${r.venue} ${r.contrib}`.toLowerCase().includes(searchVal);
+        return matchDomain && matchSearch;
+      });
+      const tbody = document.getElementById("refTableBody");
+      tbody.innerHTML = filtered.map((r) => `
+        <tr>
+          <td class="px-3 py-2 font-semibold text-slate-900">${r.domain}</td>
+          <td class="px-3 py-2 italic text-stone-800">${r.source}</td>
+          <td class="px-3 py-2 text-stone-600">${r.venue}</td>
+          <td class="px-3 py-2 text-stone-700">${r.contrib}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="4" class="px-3 py-4 text-center text-stone-500">No matching reference entries found.</td></tr>`;
+    };
+
+    document.getElementById("refDomainFilter").addEventListener("change", renderReferences);
+    document.getElementById("refSearchInput").addEventListener("input", renderReferences);
+    renderReferences();
+
+    const citeModal = document.getElementById("citeModal");
+    document.getElementById("btnOpenCite").addEventListener("click", () => citeModal.classList.remove("hidden"));
+    document.getElementById("btnCloseCite").addEventListener("click", () => citeModal.classList.add("hidden"));
+    citeModal.addEventListener("click", (e) => { if (e.target === citeModal) citeModal.classList.add("hidden"); });
+    document.getElementById("btnCopyCite").addEventListener("click", () => {
+      const txt = document.getElementById("citeTextBox").textContent.trim();
+      if (navigator.clipboard) navigator.clipboard.writeText(txt);
+      const btn = document.getElementById("btnCopyCite");
+      btn.textContent = "✓ Copied";
+      setTimeout(() => { btn.textContent = "Copy Citation"; }, 1800);
+    });
+  </script>
+</body>
+</html>
