@@ -7,7 +7,7 @@
 
 [![DOI](https://img.shields.io/badge/DOI%20ResearchGate-10.13140/RG.2.2.31135.39849-blue)](https://doi.org/10.13140/RG.2.2.31135.39849)  
 [![Zenodo](https://img.shields.io/badge/Zenodo-blue)](https://zenodo.org/records/24693458)  
-[![Academia.edu](https://img.shields.io/badge/Academia.edu-blue)](https://www.academia.edu/165640547/Comprehensive_Analysis_of_Atmospheric_Pollution_Integrating_Fundamental_Chemistry_Epidemiological_Metrics_Sociological_Paradigms_and_Policy_Frameworks)  
+[![Academia.edu](https://img.shields.io/badge/Academia.edu-blue)](https://www.academia.edu/182376247/Multidisciplinary_Systems_Architecture_of_an_Interplanetary_Spaceship_Coupled_Astrodynamics_Direct_Fusion_Propulsion_Quantum_Inertial_Navigation_Hybrid_Magneto_Passive_Shielding_and_Closed_Loop_Astrobiological_Life_Support)  
 
 ---
 
